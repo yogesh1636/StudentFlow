@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - StudentFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">👨🏫 Admin Panel</div>
+        <div class="nav-links">
+            <a href="admin-dashboard.html" class="active">Dashboard</a>
+            <a href="admin-students.html">Students</a>
+            <a href="admin-assignments.html">Assignments</a>
+            <a href="admin-notes.html">Notes</a>
+            <a href="admin-analytics.html">Analytics</a>
+            <a href="admin-resources.html">Resources</a>
+        </div>
+        
+        <!-- Hamburger Menu (Visible on Mobile) -->
+        <button class="nav-hamburger" id="hamburgerBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="admin-dashboard.html" class="active">Dashboard</a>
+            <a href="admin-students.html">Students</a>
+            <a href="admin-assignments.html">Assignments</a>
+            <a href="admin-notes.html">Notes</a>
+            <a href="admin-analytics.html">Analytics</a>
+            <a href="admin-resources.html">Resources</a>
+            <a href="#" onclick="showProfile(); return false;">👤 Profile</a>
+            <a href="#" onclick="logout(); return false;">🚪 Logout</a>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            <button class="btn-secondary" style="padding: 0.5rem 1rem;" onclick="showProfile()">👤 Profile</button>
+            <button class="btn-secondary" style="padding: 0.5rem 1rem;" onclick="logout()">🚪 Logout</button>
+        </div>
+    </nav>
+
+    <div id="profileModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeProfile()">&times;</span>
+            <h2>Admin Profile</h2>
+            <div style="margin: 1rem 0;">
+                <label>Name:</label>
+                <input type="text" id="profileName" style="width: 100%; margin: 0.5rem 0;" />
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-primary" onclick="updateProfile()">Update</button>
+                <button class="btn-secondary" onclick="closeProfile()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome animate-slide-up">
+            <h1>Admin Dashboard 📊</h1>
+            <p>Manage students and track overall performance</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card animate-scale" style="animation-delay: 0.1s">
+                <div class="stat-icon">👥</div>
+                <h3>Total Students</h3>
+                <p class="stat-value" id="totalStudents">0</p>
+            </div>
+            <div class="stat-card animate-scale" style="animation-delay: 0.2s">
+                <div class="stat-icon">📝</div>
+                <h3>Active Assignments</h3>
+                <p class="stat-value" id="activeAssignments">0</p>
+            </div>
+            <div class="stat-card animate-scale" style="animation-delay: 0.3s">
+                <div class="stat-icon">✅</div>
+                <h3>Completion Rate</h3>
+                <p class="stat-value" id="completionRate">0%</p>
+            </div>
+            <div class="stat-card animate-scale" style="animation-delay: 0.4s">
+                <div class="stat-icon">⏱️</div>
+                <h3>Study Hours</h3>
+                <p class="stat-value" id="studyHours">0</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card animate-slide-up" style="animation-delay: 0.5s">
+                <h2>Recent Activity</h2>
+                <div id="recentActivity"></div>
+            </div>
+            <div class="card animate-slide-up" style="animation-delay: 0.6s">
+                <h2>Top Performers</h2>
+                <div id="topPerformers"></div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 12px;
+            min-width: 400px;
+            border: 1px solid var(--border);
+        }
+        .close {
+            color: var(--text-secondary);
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+
+    <!-- Hamburger Menu Toggle Script -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                hamburgerBtn.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburgerBtn.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar')) {
+                hamburgerBtn?.classList.remove('active');
+                mobileMenu?.classList.remove('active');
+            }
+        });
+    </script>
+
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

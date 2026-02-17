@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - StudentFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📚 StudentFlow</div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="assignments.html">Assignments</a>
+            <a href="timer.html">Timer</a>
+            <a href="notes.html">Notes</a>
+        </div>
+        
+        <!-- Hamburger Menu (Visible on Mobile) -->
+        <button class="nav-hamburger" id="hamburgerBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="assignments.html">Assignments</a>
+            <a href="timer.html">Timer</a>
+            <a href="notes.html">Notes</a>
+            <a href="#" onclick="showProfile(); return false;">👤 Profile</a>
+            <a href="#" onclick="logout(); return false;">🚪 Logout</a>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            <button class="btn-secondary" style="padding: 0.5rem 1rem;" onclick="showProfile()">👤 Profile</button>
+            <button class="btn-secondary" style="padding: 0.5rem 1rem;" onclick="logout()">🚪 Logout</button>
+        </div>
+    </nav>
+
+    <div id="profileModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeProfile()">&times;</span>
+            <h2>My Profile</h2>
+            <div style="margin: 1rem 0;">
+                <label>Full Name:</label>
+                <input type="text" id="profileName" style="width: 100%; margin: 0.5rem 0;" />
+            </div>
+            <div style="margin: 1rem 0;">
+                <label>Email:</label>
+                <input type="email" id="profileEmail" style="width: 100%; margin: 0.5rem 0;" />
+            </div>
+            <div style="margin: 1rem 0;">
+                <label>Class/Division:</label>
+                <input type="text" id="profileClass" style="width: 100%; margin: 0.5rem 0;" />
+            </div>
+            <div style="margin: 1rem 0;">
+                <label>Phone Number:</label>
+                <input type="tel" id="profilePhone" style="width: 100%; margin: 0.5rem 0;" />
+            </div>
+            <div style="margin: 1rem 0;">
+                <label>Address:</label>
+                <input type="text" id="profileAddress" style="width: 100%; margin: 0.5rem 0;" />
+            </div>
+            <div style="margin: 1rem 0;">
+                <label>Guardian Name:</label>
+                <input type="text" id="profileGuardian" style="width: 100%; margin: 0.5rem 0;" />
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-primary" onclick="updateProfile()">Save Changes</button>
+                <button class="btn-secondary" onclick="closeProfile()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome animate-slide-up">
+            <h1>Welcome, <span id="username"></span>! 👋</h1>
+            <p id="quote"></p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card animate-scale" style="animation-delay: 0.1s">
+                <div class="stat-icon">🔥</div>
+                <h3>Study Streak</h3>
+                <p class="stat-value" id="streak">0</p>
+                <span>days</span>
+            </div>
+            <div class="stat-card animate-scale" style="animation-delay: 0.2s">
+                <div class="stat-icon">📝</div>
+                <h3>Total Tasks</h3>
+                <p class="stat-value" id="totalTasks">0</p>
+                <span>assignments</span>
+            </div>
+            <div class="stat-card animate-scale" style="animation-delay: 0.3s">
+                <div class="stat-icon">✅</div>
+                <h3>Completed</h3>
+                <p class="stat-value" id="completedTasks">0</p>
+                <span>tasks</span>
+            </div>
+            <div class="stat-card animate-scale" style="animation-delay: 0.4s">
+                <div class="stat-icon">📊</div>
+                <h3>Progress</h3>
+                <p class="stat-value" id="progress">0%</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card animate-slide-up" style="animation-delay: 0.5s">
+                <h2>📅 Today's Tasks</h2>
+                <div id="todayTasks"></div>
+            </div>
+            <div class="card animate-slide-up" style="animation-delay: 0.6s">
+                <h2>⏰ Upcoming Deadlines</h2>
+                <div id="upcomingDeadlines"></div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 12px;
+            min-width: 400px;
+            border: 1px solid var(--border);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .close {
+            color: var(--text-secondary);
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+
+    <!-- Hamburger Menu Toggle Script -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                hamburgerBtn.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburgerBtn.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar')) {
+                hamburgerBtn?.classList.remove('active');
+                mobileMenu?.classList.remove('active');
+            }
+        });
+    </script>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

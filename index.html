@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentFlow - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="particles"></div>
+    <div class="login-container">
+        <div class="login-box animate-in">
+            <div class="logo-animation">📚</div>
+            <h1>StudentFlow</h1>
+            <p>Smart Academic Planner</p>
+            
+            <div class="role-selector">
+                <button class="role-btn active" onclick="selectRole('student')" id="studentBtn">
+                    <span class="role-icon">🎓</span>
+                    <span>Student</span>
+                </button>
+                <button class="role-btn" onclick="selectRole('admin')" id="adminBtn">
+                    <span class="role-icon">👨🏫</span>
+                    <span>Admin</span>
+                </button>
+            </div>
+            
+            <div id="studentForm">
+                <input type="text" id="username" placeholder="Enter your name" />
+                <input type="email" id="email" placeholder="Enter your email" />
+                <input type="text" id="studentClass" placeholder="Class/Division" />
+            </div>
+            
+            <div id="adminForm" style="display:none;">
+                <input type="text" id="adminUsername" placeholder="Enter your name" />
+                <input type="password" id="password" placeholder="Password" />
+            </div>
+            
+            <button class="btn-primary" onclick="login()">Get Started</button>
+        </div>
+    </div>
+    <script>
+        let selectedRole = 'student';
+        
+        function selectRole(role) {
+            selectedRole = role;
+            document.getElementById('studentBtn').classList.toggle('active', role === 'student');
+            document.getElementById('adminBtn').classList.toggle('active', role === 'admin');
+            document.getElementById('studentForm').style.display = role === 'student' ? 'block' : 'none';
+            document.getElementById('adminForm').style.display = role === 'admin' ? 'block' : 'none';
+        }
+        
+        function login() {
+            if (selectedRole === 'student') {
+                const name = document.getElementById('username').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const studentClass = document.getElementById('studentClass').value.trim();
+                
+                if (!name || !email || !studentClass) {
+                    alert('Please fill all fields');
+                    return;
+                }
+                
+                // Check if student exists in admin-added students list
+                const students = JSON.parse(localStorage.getItem('students') || '[]');
+                const registeredStudent = students.find(s => 
+                    s.name.toLowerCase() === name.toLowerCase() && 
+                    s.email.toLowerCase() === email.toLowerCase() && 
+                    s.class.toLowerCase() === studentClass.toLowerCase()
+                );
+                
+                if (!registeredStudent) {
+                    alert('You are not registered. Please contact your admin for registration.');
+                    return;
+                }
+                
+                localStorage.setItem('username', name);
+                localStorage.setItem('email', email);
+                localStorage.setItem('studentClass', studentClass);
+                localStorage.setItem('role', 'student');
+                localStorage.setItem('studentId', registeredStudent.id);
+                window.location.href = 'dashboard.html';
+            } else {
+                const adminName = document.getElementById('adminUsername').value.trim();
+                const password = document.getElementById('password').value;
+                
+                if (!adminName || !password) {
+                    alert('Please fill all fields');
+                    return;
+                }
+                
+                if (password !== 'yogi800') {
+                    alert('Invalid admin password');
+                    return;
+                }
+                
+                localStorage.setItem('username', adminName);
+                localStorage.setItem('role', 'admin');
+                window.location.href = 'admin-dashboard.html';
+            }
+        }
+        
+        const particles = document.querySelector('.particles');
+        for(let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particles.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

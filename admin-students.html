@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">👨🏫 Admin Panel</div>
+        <div class="nav-links">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-students.html" class="active">Students</a>
+            <a href="admin-assignments.html">Assignments</a>
+            <a href="admin-notes.html">Notes</a>
+            <a href="admin-analytics.html">Analytics</a>
+            <a href="admin-resources.html">Resources</a>
+        </div>
+        
+        <!-- Hamburger Menu (Visible on Mobile) -->
+        <button class="nav-hamburger" id="hamburgerBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-students.html" class="active">Students</a>
+            <a href="admin-assignments.html">Assignments</a>
+            <a href="admin-notes.html">Notes</a>
+            <a href="admin-analytics.html">Analytics</a>
+            <a href="admin-resources.html">Resources</a>
+        </div>
+        
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>👥 Student Management</h1>
+            <button class="btn-primary" onclick="showAddStudent()">+ Add Student</button>
+        </div>
+
+        <div id="addStudentForm" class="form-card" style="display:none;">
+            <h3>Add New Student</h3>
+            <input type="text" id="studentName" placeholder="Student Name" />
+            <input type="email" id="studentEmail" placeholder="Email" />
+            <input type="text" id="studentClass" placeholder="Class/Grade" />
+            <label style="color: var(--text-secondary); margin-top: 0.5rem; display: block;">📷 Upload Student Photo:</label>
+            <input type="file" id="studentImage" accept="image/*" style="margin: 0.5rem 0;" />
+            <div class="form-actions">
+                <button class="btn-primary" onclick="addStudent()">Add</button>
+                <button class="btn-secondary" onclick="hideAddStudent()">Cancel</button>
+            </div>
+        </div>
+
+        <div class="students-grid" id="studentsList"></div>
+    </div>
+
+    <!-- Student Profile Modal -->
+    <div id="profileModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeProfileModal()">&times;</span>
+            <h2>👤 Student Profile</h2>
+            <div style="text-align: center; margin: 1rem 0;">
+                <div id="profileImage" style="width: 120px; height: 120px; margin: 0 auto 1rem; border-radius: 50%; background: var(--bg-primary); display: flex; align-items: center; justify-content: center; font-size: 3rem; overflow: hidden; border: 3px solid var(--border);">
+                    📷
+                </div>
+            </div>
+            <div style="margin: 1.5rem 0;">
+                <div style="margin: 1rem 0;">
+                    <label><strong>Name:</strong></label>
+                    <input type="text" id="profileName" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-secondary);" readonly />
+                </div>
+                <div style="margin: 1rem 0;">
+                    <label><strong>Email:</strong></label>
+                    <input type="email" id="profileEmail" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-secondary);" readonly />
+                </div>
+                <div style="margin: 1rem 0;">
+                    <label><strong>Class/Grade:</strong></label>
+                    <input type="text" id="profileClass" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-secondary);" readonly />
+                </div>
+                <div style="margin: 1rem 0;">
+                    <label><strong>Join Date:</strong></label>
+                    <input type="text" id="profileJoinDate" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-secondary);" readonly />
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+                <button class="btn-secondary" onclick="closeProfileModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .close {
+            color: var(--text-secondary);
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .close:hover {
+            color: var(--text-primary);
+        }
+    </style>
+
+    <!-- Hamburger Menu Toggle Script -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                hamburgerBtn.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburgerBtn.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar')) {
+                hamburgerBtn?.classList.remove('active');
+                mobileMenu?.classList.remove('active');
+            }
+        });
+    </script>
+
+    <script src="js/admin-students.js"></script>
+</body>
+</html>

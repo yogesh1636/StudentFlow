@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">👨🏫 Admin Panel</div>
+        <div class="nav-links">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-students.html">Students</a>
+            <a href="admin-assignments.html" class="active">Assignments</a>
+            <a href="admin-notes.html">Notes</a>
+            <a href="admin-analytics.html">Analytics</a>
+            <a href="admin-resources.html">Resources</a>
+        </div>
+        
+        <!-- Hamburger Menu (Visible on Mobile) -->
+        <button class="nav-hamburger" id="hamburgerBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-students.html">Students</a>
+            <a href="admin-assignments.html" class="active">Assignments</a>
+            <a href="admin-notes.html">Notes</a>
+            <a href="admin-analytics.html">Analytics</a>
+            <a href="admin-resources.html">Resources</a>
+        </div>
+        
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>📝 Assign Tasks to Students</h1>
+            <button class="btn-primary" onclick="showAddForm()">+ Add Assignment</button>
+        </div>
+
+        <div id="addForm" class="form-card" style="display:none;">
+            <h3>New Assignment</h3>
+            <input type="text" id="title" placeholder="Assignment Title" />
+            <input type="text" id="subject" placeholder="Subject" />
+            <input type="date" id="deadline" />
+            <select id="priority">
+                <option value="Low">Low Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+            <label style="color: var(--text-secondary); margin-top: 0.5rem; display: block;">Attach Files (PDF/Images):</label>
+            <input type="file" id="assignmentFile" accept=".pdf,image/*" multiple style="margin: 0.5rem 0;" />
+            <div class="form-actions">
+                <button class="btn-primary" onclick="addAssignment()">Assign to All Students</button>
+                <button class="btn-secondary" onclick="hideAddForm()">Cancel</button>
+            </div>
+        </div>
+
+        <div id="assignmentsList"></div>
+    </div>
+
+    <!-- Hamburger Menu Toggle Script -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                hamburgerBtn.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburgerBtn.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar')) {
+                hamburgerBtn?.classList.remove('active');
+                mobileMenu?.classList.remove('active');
+            }
+        });
+    </script>
+
+    <script src="js/admin-assignments.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">👨🏫 Admin Panel</div>
+        <div class="nav-links">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-students.html">Students</a>
+            <a href="admin-assignments.html">Assignments</a>
+            <a href="admin-notes.html">Notes</a>
+            <a href="admin-analytics.html" class="active">Analytics</a>
+            <a href="admin-resources.html">Resources</a>
+        </div>
+        
+        <!-- Hamburger Menu (Visible on Mobile) -->
+        <button class="nav-hamburger" id="hamburgerBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-students.html">Students</a>
+            <a href="admin-assignments.html">Assignments</a>
+            <a href="admin-notes.html">Notes</a>
+            <a href="admin-analytics.html" class="active">Analytics</a>
+            <a href="admin-resources.html">Resources</a>
+        </div>
+        
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </nav>
+
+    <div class="container">
+        <h1>📊 Analytics & Reports</h1>
+        
+        <div class="analytics-grid">
+            <div class="card">
+                <h3>Subject Performance</h3>
+                <div id="subjectChart"></div>
+            </div>
+            <div class="card">
+                <h3>Weekly Activity</h3>
+                <div id="weeklyChart"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hamburger Menu Toggle Script -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                hamburgerBtn.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburgerBtn.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar')) {
+                hamburgerBtn?.classList.remove('active');
+                mobileMenu?.classList.remove('active');
+            }
+        });
+    </script>
+
+    <script src="js/admin-analytics.js"></script>
+</body>
+</html>
